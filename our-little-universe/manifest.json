@@ -1,0 +1,9 @@
+{
+  "name": "Two stories, Infinite Memories",
+  "short_name": "Infinite Memories",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdf9ff",
+  "theme_color": "#9877b7",
+  "description": "A little anniversary page made with love."
+}
