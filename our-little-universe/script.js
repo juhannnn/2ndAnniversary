@@ -1,5 +1,26 @@
 document.title = "Two stories, Infinite Memories";
 
+const $ = selector => document.querySelector(selector);
+const toast = (message) => {
+  const element = $("#toast");
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => element.classList.remove("show"), 2200);
+};
+
+const themeButton = $("#theme-button");
+const savedTheme = localStorage.getItem("anniversary-theme");
+if (savedTheme === "night") document.body.classList.add("night");
+themeButton.textContent = document.body.classList.contains("night") ? "☀" : "☾";
+themeButton.addEventListener("click", () => {
+  const isNight = document.body.classList.toggle("night");
+  localStorage.setItem("anniversary-theme", isNight ? "night" : "day");
+  themeButton.textContent = isNight ? "☀" : "☾";
+  themeButton.setAttribute("aria-label", isNight ? "Switch to day mode" : "Switch to night mode");
+  toast(isNight ? "Night mode is on ✦" : "Day mode is on ♡");
+});
+
 // Anniversary countdown: January 1, 2027 at midnight (local device time).
 const anniversary = new Date(2027, 0, 1, 0, 0, 0);
 
@@ -58,3 +79,43 @@ document.getElementById("share-button").addEventListener("click", async () => {
     if (error.name !== "AbortError") console.error("Unable to share link", error);
   }
 });
+
+const modal = $("#memory-modal");
+const modalTitle = $("#memory-modal-title");
+const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; };
+document.querySelectorAll(".interactive-card").forEach(card => {
+  const open = () => { modalTitle.textContent = card.dataset.memory; modal.hidden = false; document.body.style.overflow = "hidden"; $("#modal-close").focus(); };
+  card.addEventListener("click", open);
+  card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
+});
+$("#modal-close").addEventListener("click", closeModal);
+modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
+
+document.querySelectorAll(".reason-card").forEach(card => {
+  const love = () => { card.classList.toggle("is-loved"); burst(card); };
+  card.addEventListener("click", love);
+  card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); love(); } });
+});
+
+function burst(source) {
+  const rect = source.getBoundingClientRect();
+  for (let i = 0; i < 5; i += 1) {
+    const heart = document.createElement("span");
+    heart.className = "heart-particle";
+    heart.textContent = "♡";
+    heart.style.left = `${rect.left + rect.width / 2}px`;
+    heart.style.top = `${rect.top + rect.height / 2}px`;
+    heart.style.setProperty("--x", `${(Math.random() - .5) * 130}px`);
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1100);
+  }
+}
+
+const sections = [...document.querySelectorAll("main section[id]")];
+const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
+const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (!entry.isIntersecting) return;
+  navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+}), { rootMargin: "-35% 0px -55%" });
+sections.forEach(section => observer.observe(section));
