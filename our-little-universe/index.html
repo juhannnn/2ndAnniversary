@@ -28,12 +28,11 @@
       <a href="#story">Our story</a>
       <a href="#letter">A letter</a>
         <button class="theme-button" id="theme-button" type="button" aria-label="Switch to night mode">☾</button>
-        <button class="share-button" id="share-button" type="button">Share</button>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="home">
+    <section class="page hero is-active" id="home">
       <div class="hero-sticker sticker-one">made with love ♡</div>
       <div class="hero-content">
         <p class="eyebrow">A LITTLE PLACE FOR OUR BIG LOVE</p>
@@ -48,10 +47,16 @@
         </div>
         <p>my favorite person</p>
       </div>
+      <div class="hero-polaroid hero-side-polaroid">
+        <div class="photo-placeholder hero-photo">
+          <img src="assets/photos/photo-09.jpg" alt="A favorite memory together">
+        </div>
+        <p>our favorite day</p>
+      </div>
       <div class="tiny-heart heart-a">♡</div><div class="tiny-heart heart-b">✧</div>
     </section>
 
-    <section class="countdown section-wrap">
+    <section class="page countdown section-wrap" id="countdown-page">
       <p class="eyebrow">OUR SPECIAL DAY</p>
       <h2>Counting down to <em>forever</em></h2>
       <div class="count-grid" id="countdown">
@@ -63,7 +68,7 @@
       <p class="small-note" id="countdown-note">Until January 1, 2027 — our second anniversary ♡</p>
     </section>
 
-    <section class="section-wrap" id="memories">
+    <section class="page section-wrap" id="memories">
       <div class="section-heading">
         <p class="eyebrow">LITTLE MOMENTS, BIG FEELINGS</p>
         <h2>Our memory <em>scrapbook</em></h2>
@@ -71,26 +76,42 @@
       </div>
       <div class="gallery">
         <figure class="polaroid tilt-left interactive-card" tabindex="0" role="button" aria-label="Open memory one" data-memory="one of my favorite days ♡">
-          <div class="photo-placeholder"><span>photo 01</span></div>
+          <div class="photo-placeholder"><img src="assets/photos/photo-01.jpg" alt="Memory photo 1"></div>
           <figcaption>one of my favorite days ♡</figcaption>
         </figure>
         <figure class="polaroid tilt-right interactive-card" tabindex="0" role="button" aria-label="Open memory two" data-memory="your smile, my favorite view">
-          <div class="photo-placeholder"><span>photo 02</span></div>
+          <div class="photo-placeholder"><img src="assets/photos/photo-02.jpg" alt="Memory photo 2"></div>
           <figcaption>your smile, my favorite view</figcaption>
         </figure>
         <figure class="polaroid tilt-left interactive-card" tabindex="0" role="button" aria-label="Open memory three" data-memory="another memory with you">
-          <div class="photo-placeholder"><span>photo 03</span></div>
+          <div class="photo-placeholder"><img src="assets/photos/photo-03.jpg" alt="Memory photo 3"></div>
           <figcaption>another memory with you</figcaption>
         </figure>
         <figure class="polaroid tilt-right interactive-card" tabindex="0" role="button" aria-label="Open memory four" data-memory="just us being us">
-          <div class="photo-placeholder"><span>photo 04</span></div>
+          <div class="photo-placeholder"><img src="assets/photos/photo-04.jpg" alt="Memory photo 4"></div>
           <figcaption>just us being us</figcaption>
+        </figure>
+        <figure class="polaroid tilt-left interactive-card" tabindex="0" role="button" aria-label="Open memory five" data-memory="another little adventure">
+          <div class="photo-placeholder"><img src="assets/photos/photo-05.jpg" alt="Memory photo 5"></div>
+          <figcaption>another little adventure</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right interactive-card" tabindex="0" role="button" aria-label="Open memory six" data-memory="laughing with you">
+          <div class="photo-placeholder"><img src="assets/photos/photo-06.jpg" alt="Memory photo 6"></div>
+          <figcaption>laughing with you</figcaption>
+        </figure>
+        <figure class="polaroid tilt-left interactive-card" tabindex="0" role="button" aria-label="Open memory seven" data-memory="a day worth remembering">
+          <div class="photo-placeholder"><img src="assets/photos/photo-07.jpg" alt="Memory photo 7"></div>
+          <figcaption>a day worth remembering</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right interactive-card" tabindex="0" role="button" aria-label="Open memory eight" data-memory="always better together">
+          <div class="photo-placeholder"><img src="assets/photos/photo-08.jpg" alt="Memory photo 8"></div>
+          <figcaption>always better together</figcaption>
         </figure>
       </div>
       <p class="edit-hint">To add your photos, replace the photo-placeholder blocks with image tags. See README.txt.</p>
     </section>
 
-    <section class="story-section" id="story">
+    <section class="page story-section" id="story">
       <div class="section-wrap">
         <div class="section-heading">
           <p class="eyebrow">CHAPTERS OF US</p>
@@ -106,7 +127,7 @@
       </div>
     </section>
 
-    <section class="section-wrap reasons-section">
+    <section class="page section-wrap reasons-section" id="reasons">
       <div class="section-heading">
         <p class="eyebrow">A NEVER-ENDING LIST</p>
         <h2>Reasons why I <em>love you</em></h2>
@@ -120,7 +141,7 @@
       </div>
     </section>
 
-    <section class="music-section">
+    <section class="page music-section" id="music">
       <div class="music-card">
         <div class="album-art"><span>♫</span></div>
         <div class="music-info">
@@ -137,7 +158,7 @@
       </div>
     </section>
 
-    <section class="letter-section section-wrap" id="letter">
+    <section class="page letter-section section-wrap" id="letter">
       <div class="letter-paper">
         <p class="eyebrow">OPEN WHEN YOU NEED A REMINDER</p>
         <h2>To my <em>favorite person,</em></h2>
@@ -149,17 +170,38 @@
       </div>
     </section>
 
-    <section class="surprise-section">
+    <section class="page surprise-section" id="surprise">
       <p class="eyebrow">ONE LAST LITTLE THING</p>
       <h2>I have a little <em>surprise</em> for you...</h2>
       <button class="primary-button" id="surprise-button">Tap to open your gift ♡</button>
       <div class="surprise-message" id="surprise-message" hidden>
-        <div class="gift-icon">🎁</div>
+        <button class="gift-scene" id="gift-box" type="button" aria-label="Open the gift" aria-expanded="false">
+          <span class="tulip-bouquet" aria-hidden="true">
+            <span class="tulip tulip-one"><i class="flower"></i><i class="stem"></i><i class="leaf"></i></span>
+            <span class="tulip tulip-two"><i class="flower"></i><i class="stem"></i><i class="leaf"></i></span>
+            <span class="tulip tulip-three"><i class="flower"></i><i class="stem"></i><i class="leaf"></i></span>
+            <span class="tulip tulip-four"><i class="flower"></i><i class="stem"></i><i class="leaf"></i></span>
+            <span class="tulip tulip-five"><i class="flower"></i><i class="stem"></i><i class="leaf"></i></span>
+          </span>
+          <span class="gift-lid" aria-hidden="true"></span>
+          <span class="gift-box-body" aria-hidden="true"></span>
+          <span class="gift-ribbon" aria-hidden="true"></span>
+        </button>
         <h3>Surprise, my love!</h3>
         <p>If I could give you one thing, it would be the ability to see yourself through my eyes. Then you'd know how special you are to me. I love you. ♡</p>
       </div>
     </section>
   </main>
+
+  <audio id="background-music" autoplay loop preload="auto">
+    <source src="assets/music/background-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="page-controls" aria-label="Page navigation">
+    <button id="previous-page" type="button" aria-label="Previous page">&larr;</button>
+    <span id="page-status" aria-live="polite">01 / 08</span>
+    <button id="next-page" type="button" aria-label="Next page">&rarr;</button>
+  </div>
 
   <div class="memory-modal" id="memory-modal" hidden role="dialog" aria-modal="true" aria-labelledby="memory-modal-title">
     <button class="modal-close" id="modal-close" type="button" aria-label="Close memory">×</button>

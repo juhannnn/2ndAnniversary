@@ -21,15 +21,38 @@ themeButton.addEventListener("click", () => {
   toast(isNight ? "Night mode is on ✦" : "Day mode is on ♡");
 });
 
+const backgroundMusic = $("#background-music");
+const startBackgroundMusic = () => {
+  backgroundMusic.play().then(() => {
+    ["pointerdown", "keydown", "touchstart"].forEach(eventName => {
+      window.removeEventListener(eventName, startBackgroundMusic);
+    });
+  }).catch(() => {
+    // Audible autoplay can be blocked until the visitor interacts with the page.
+  });
+};
+["pointerdown", "keydown", "touchstart"].forEach(eventName => {
+  window.addEventListener(eventName, startBackgroundMusic, { passive: true });
+});
+startBackgroundMusic();
+
 // Anniversary countdown: January 1, 2027 at midnight (local device time).
 const anniversary = new Date(2027, 0, 1, 0, 0, 0);
+const countdownCard = document.querySelector(".countdown");
 
 function updateCountdown() {
   const now = new Date();
   const distance = anniversary.getTime() - now.getTime();
   const note = document.getElementById("countdown-note");
 
-  if (distance <= 0) {
+  const celebrating = distance <= 0;
+  const time = Math.abs(distance);
+  countdownCard.classList.toggle("celebrating", celebrating);
+  note.textContent = celebrating
+    ? "Happy 2nd Anniversary! Here's to our forever."
+    : "Until January 1, 2027 — our second anniversary ♡";
+
+  if (false) {
     ["days", "hours", "minutes", "seconds"].forEach(id => {
       document.getElementById(id).textContent = "00";
     });
@@ -37,10 +60,10 @@ function updateCountdown() {
     return;
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((distance / (1000 * 60)) % 60);
-  const seconds = Math.floor((distance / 1000) % 60);
+  const days = Math.floor(time / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((time / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((time / (1000 * 60)) % 60);
+  const seconds = Math.floor((time / 1000) % 60);
 
   document.getElementById("days").textContent = String(days).padStart(2, "0");
   document.getElementById("hours").textContent = String(hours).padStart(2, "0");
@@ -59,25 +82,11 @@ document.getElementById("surprise-button").addEventListener("click", () => {
   message.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
-document.getElementById("share-button").addEventListener("click", async () => {
-  const shareData = {
-    title: "Two stories, Infinite Memories",
-    text: "A little anniversary page made with love.",
-    url: window.location.href
-  };
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData);
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href);
-      const button = document.getElementById("share-button");
-      button.textContent = "Link copied!";
-      setTimeout(() => button.textContent = "Share", 2200);
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") console.error("Unable to share link", error);
-  }
+const giftBox = document.getElementById("gift-box");
+giftBox.addEventListener("click", () => {
+  const isOpen = giftBox.classList.toggle("is-open");
+  giftBox.setAttribute("aria-expanded", String(isOpen));
+  giftBox.setAttribute("aria-label", isOpen ? "Close the gift" : "Open the gift");
 });
 
 const modal = $("#memory-modal");
@@ -112,10 +121,43 @@ function burst(source) {
   }
 }
 
-const sections = [...document.querySelectorAll("main section[id]")];
-const navLinks = [...document.querySelectorAll("nav a[href^='#']")];
-const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-  if (!entry.isIntersecting) return;
-  navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
-}), { rootMargin: "-35% 0px -55%" });
-sections.forEach(section => observer.observe(section));
+const pages = [...document.querySelectorAll("main .page")];
+const navLinks = [...document.querySelectorAll("nav a[href^='#']"), document.querySelector('.brand')];
+const previousPage = $("#previous-page");
+const nextPage = $("#next-page");
+const pageStatus = $("#page-status");
+let currentPage = 0;
+
+function showPage(index, updateHash = true) {
+  currentPage = Math.max(0, Math.min(index, pages.length - 1));
+  pages.forEach((page, pageIndex) => page.classList.toggle("is-active", pageIndex === currentPage));
+  const activeId = pages[currentPage].id;
+  navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`));
+  pageStatus.textContent = `${String(currentPage + 1).padStart(2, "0")} / ${String(pages.length).padStart(2, "0")}`;
+  previousPage.disabled = currentPage === 0;
+  nextPage.disabled = currentPage === pages.length - 1;
+  if (updateHash) history.replaceState(null, "", `#${activeId}`);
+}
+
+function pageFromHash() {
+  const hash = window.location.hash.slice(1);
+  const index = pages.findIndex(page => page.id === hash);
+  return index >= 0 ? index : 0;
+}
+
+navLinks.forEach(link => link.addEventListener("click", event => {
+  const href = link.getAttribute("href");
+  if (!href) return;
+  const index = pages.findIndex(page => page.id === href.slice(1));
+  if (index < 0) return;
+  event.preventDefault();
+  showPage(index);
+}));
+previousPage.addEventListener("click", () => showPage(currentPage - 1));
+nextPage.addEventListener("click", () => showPage(currentPage + 1));
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowUp") showPage(currentPage - 1);
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") showPage(currentPage + 1);
+});
+window.addEventListener("hashchange", () => showPage(pageFromHash(), false));
+showPage(pageFromHash(), false);
