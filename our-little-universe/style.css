@@ -146,3 +146,99 @@ h1 { font-size:clamp(3.35rem,7vw,5.4rem); }
 .gift-scene.is-open .gift-lid { z-index:6; opacity:1; transform:translate(105px,42px) rotate(18deg); }
 @keyframes ribbon-twitch { 0% { transform:scale(.8) rotate(-5deg); } 55% { transform:scale(1.08) rotate(3deg); } 100% { transform:scale(1) rotate(0); } }
 @keyframes ribbon-fall { 0% { transform:scale(.8) rotate(0); } 55% { transform:translate(-58px,18px) scale(1.04) rotate(-76deg); } 100% { transform:translate(-58px,18px) scale(1) rotate(-90deg); } }
+
+/* Phone-first refinements (including Android's changing browser viewport). */
+@media (max-width:600px) {
+  .topbar {
+    height:72px;
+    min-height:72px;
+    padding:6px 12px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+  }
+  .brand { font-size:.98rem; line-height:1.1; }
+  nav {
+    width:100%;
+    justify-content:center;
+    flex-wrap:nowrap;
+    gap:clamp(10px,4vw,18px);
+    font-size:.72rem;
+    line-height:1.25;
+  }
+  .topbar nav a { font-size:inherit; white-space:nowrap; }
+  .theme-button { flex:none; font-size:1rem; }
+  main { height:calc(100vh - 72px); height:calc(100dvh - 72px); }
+  .page { overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+  .page.is-active { justify-content:flex-start; padding-bottom:68px; }
+  .hero {
+    min-height:100%;
+    padding:48px 18px 76px;
+    gap:22px;
+  }
+  .hero-content { width:100%; max-width:460px; }
+  .hero h1 { font-size:clamp(2.55rem,11.5vw,3.55rem); line-height:1.02; margin:14px 0; }
+  .hero-copy { font-size:.92rem; line-height:1.65; }
+  .anniversary-date { font-size:.7rem; margin:18px 0; }
+  .hero-polaroid,.hero-side-polaroid { width:min(205px,68vw); }
+  .hero-photo { min-height:185px; height:185px; }
+  .hero-side-polaroid { margin-top:2px; }
+  .sticker-one { top:9px; right:10px; padding:10px 9px; font-size:.68rem; }
+  .sparkles { top:16px; letter-spacing:.35rem; font-size:.72rem; }
+  .tiny-heart { font-size:1.35rem; }
+  .section-wrap { padding:32px 14px 40px; }
+  .countdown { width:calc(100% - 24px); padding:30px 13px; border-radius:20px; }
+  h2 { font-size:clamp(1.8rem,8vw,2.35rem); line-height:1.12; }
+  .count-grid { gap:clamp(8px,3vw,15px); margin:22px 0 14px; }
+  .count-grid div { min-width:0; width:22%; }
+  .count-grid strong { font-size:clamp(1.45rem,7.5vw,2.15rem); }
+  .count-grid span,.small-note { font-size:.72rem; }
+  .section-heading { margin-bottom:24px; }
+  .section-heading > p:last-child { font-size:.88rem; line-height:1.5; }
+  .gallery { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 10px; align-items:start; }
+  .gallery .polaroid { min-width:0; padding:7px 7px 10px; }
+  .gallery .polaroid .photo-placeholder { height:clamp(105px,31vw,132px); min-height:0; }
+  .gallery .polaroid figcaption { min-height:2.5em; padding:7px 2px 0; font-size:clamp(.68rem,3vw,.78rem); line-height:1.2; white-space:normal; }
+  .edit-hint { line-height:1.45; margin:14px 5px 0; }
+  .story-section > .section-wrap { padding:30px 18px 42px; }
+  .story-section .section-heading { margin-bottom:22px; }
+  .story-section .timeline-item { margin:20px 0; gap:14px; }
+  .timeline-dot { width:32px; height:32px; }
+  .timeline-item h3 { font-size:1.2rem; line-height:1.2; }
+  .timeline-item p:last-child { font-size:.9rem; line-height:1.55; }
+  .reason-cards { grid-template-columns:1fr; gap:10px; }
+  .reason-card { padding:15px; gap:13px; }
+  .reason-card p { font-size:.9rem; line-height:1.45; }
+  .music-section { padding:34px 14px 48px; }
+  .music-card { width:100%; padding:18px; gap:16px; }
+  .album-art { width:min(135px,40vw); }
+  .letter-paper { padding:30px 23px; }
+  .letter-text { font-size:.93rem; line-height:1.75; }
+  .surprise-section { padding:40px 16px 60px; }
+  .surprise-section h2 { max-width:430px; margin-inline:auto; }
+  .surprise-section .primary-button { max-width:100%; justify-content:center; padding:13px 17px; }
+  .surprise-message { padding:22px 17px; }
+  .gift-scene { flex:none; }
+  .memory-modal { width:calc(100vw - 28px); max-height:calc(100dvh - 32px); overflow:auto; padding:38px 20px 24px; }
+  .page-controls {
+    right:50%;
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    transform:translateX(50%);
+    gap:10px;
+    padding:5px 8px;
+  }
+  .page-controls button { width:38px; height:38px; }
+}
+
+@media (max-width:360px) {
+  nav { gap:9px; font-size:.67rem; }
+  .brand { font-size:.92rem; }
+  .gallery { gap:10px 8px; }
+  .gallery .polaroid .photo-placeholder { height:105px; }
+  .hero h1 { font-size:2.5rem; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .countdown.celebrating .small-note { animation:none; }
+}
