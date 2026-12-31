@@ -91,9 +91,25 @@ giftBox.addEventListener("click", () => {
 
 const modal = $("#memory-modal");
 const modalTitle = $("#memory-modal-title");
-const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; };
+const modalImage = $("#memory-modal-image");
+let previouslyFocusedCard = null;
+const closeModal = () => {
+  modal.hidden = true;
+  document.body.style.overflow = "";
+  previouslyFocusedCard?.focus();
+};
 document.querySelectorAll(".interactive-card").forEach(card => {
-  const open = () => { modalTitle.textContent = card.dataset.memory; modal.hidden = false; document.body.style.overflow = "hidden"; $("#modal-close").focus(); };
+  const open = () => {
+    const image = card.querySelector("img");
+    if (!image) return;
+    previouslyFocusedCard = card;
+    modalTitle.textContent = card.dataset.memory;
+    modalImage.src = image.currentSrc || image.src;
+    modalImage.alt = image.alt || card.dataset.memory;
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("#modal-close").focus();
+  };
   card.addEventListener("click", open);
   card.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
 });
