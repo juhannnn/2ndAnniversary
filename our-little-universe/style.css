@@ -49,6 +49,16 @@ h2 { font-size:clamp(2rem,4vw,3rem); margin:12px 0; color:#715b87; }
 .count-grid strong { font:600 clamp(1.8rem,5vw,3rem) "Playfair Display"; color:#a17cbd; }
 .count-grid span,.small-note { color:var(--muted); font-size:.8rem; }
 .countdown.celebrating .small-note { color:var(--pink-deep); font-weight:700; animation:celebrate-pulse 1.35s ease-in-out infinite; }
+.countdown.celebrating .small-note {
+  font-family:"Playfair Display",serif;
+  font-size:clamp(1.5rem,4.4vw,2.5rem);
+  font-weight:500;
+  line-height:1.18;
+  color:#715b87;
+}
+.countdown.celebrating .small-note em { color:#c27e9d; font-style:italic; font-weight:500; }
+body.night .countdown.celebrating .small-note { color:#e5d2f0; }
+body.night .countdown.celebrating .small-note em { color:#e59ab9; }
 @keyframes celebrate-pulse { 0%,100% { transform:scale(1); opacity:.78; } 50% { transform:scale(1.06); opacity:1; } }
 .section-heading { text-align:center; margin-bottom:45px; }
 .section-heading>p:last-child { color:var(--muted); }

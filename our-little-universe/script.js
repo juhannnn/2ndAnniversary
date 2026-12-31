@@ -48,8 +48,8 @@ function updateCountdown() {
   const celebrating = distance <= 0;
   const time = Math.abs(distance);
   countdownCard.classList.toggle("celebrating", celebrating);
-  note.textContent = celebrating
-    ? "Happy 2nd Anniversary! Here's to our forever."
+  note.innerHTML = celebrating
+    ? `Happy 2nd Anniversary! <em>Here's to our forever.</em>`
     : "Until January 1, 2027 — our second anniversary ♡";
 
   if (false) {
