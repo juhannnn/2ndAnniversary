@@ -263,6 +263,28 @@ h1 { font-size:clamp(3.35rem,7vw,5.4rem); }
 .memory-modal .modal-caption { color:var(--muted); line-height:1.55; margin:8px 0 0; }
 html.modal-open, body.modal-open { overflow:hidden !important; }
 
+/* Page 6 now carries the full anniversary letter in a compact, legible layout. */
+.letter-section .letter-paper {
+  width:100%;
+  padding:clamp(24px,4vw,42px);
+}
+.letter-section .letter-paper h2 {
+  font-size:clamp(1.7rem,5vw,2.45rem);
+  line-height:1.14;
+}
+.letter-section .letter-text {
+  font-size:.9rem;
+  line-height:1.55;
+  margin:.65em 0;
+}
+@media (max-width:600px) {
+  .letter-section.section-wrap { padding:20px 12px 72px; }
+  .letter-section .letter-paper { padding:23px 18px 27px; }
+  .letter-section .letter-paper:before { inset:7px; }
+  .letter-section .letter-text { font-size:.82rem; line-height:1.46; margin:.62em 0; }
+  .letter-section .signature { font-size:1.1rem; margin-top:18px; }
+}
+
 /* Keep the longer story readable on phones; the page itself scrolls so no
    part of the anniversary letter is clipped behind the fixed page controls. */
 @media (max-width:600px) {
