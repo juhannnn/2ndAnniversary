@@ -239,6 +239,22 @@ h1 { font-size:clamp(3.35rem,7vw,5.4rem); }
   .hero h1 { font-size:2.5rem; }
 }
 
+/* Keep the longer story readable on phones; the page itself scrolls so no
+   part of the anniversary letter is clipped behind the fixed page controls. */
+@media (max-width:600px) {
+  .story-section > .section-wrap { padding:24px 14px 34px; }
+  .story-section .section-heading { margin-bottom:16px; }
+  .story-section .section-heading > p:last-child { margin-bottom:0; }
+  .story-section .timeline:before { left:14px; }
+  .story-section .timeline-item { gap:10px; margin:14px 0; }
+  .story-section .timeline-dot { width:29px; height:29px; }
+  .story-section .timeline-item > div { min-width:0; flex:1; }
+  .story-section .timeline-item h3 { font-size:1.08rem; line-height:1.2; margin:4px 0 6px; }
+  .story-section .timeline-date { font-size:.6rem; letter-spacing:.13em; }
+  .story-section .timeline-item p:last-child { font-size:.8rem; line-height:1.48; margin:0; overflow-wrap:anywhere; }
+  .story-section .timeline-item p:last-child br + br { display:block; content:""; margin-top:.3em; }
+}
+
 @media (prefers-reduced-motion:reduce) {
   .countdown.celebrating .small-note { animation:none; }
 }
