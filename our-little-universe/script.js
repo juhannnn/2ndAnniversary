@@ -95,7 +95,8 @@ const modalImage = $("#memory-modal-image");
 let previouslyFocusedCard = null;
 const closeModal = () => {
   modal.hidden = true;
-  document.body.style.overflow = "";
+  document.documentElement.classList.remove("modal-open");
+  document.body.classList.remove("modal-open");
   previouslyFocusedCard?.focus();
 };
 document.querySelectorAll(".interactive-card").forEach(card => {
@@ -107,7 +108,8 @@ document.querySelectorAll(".interactive-card").forEach(card => {
     modalImage.src = image.currentSrc || image.src;
     modalImage.alt = image.alt || card.dataset.memory;
     modal.hidden = false;
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("modal-open");
+    document.body.classList.add("modal-open");
     $("#modal-close").focus();
   };
   card.addEventListener("click", open);

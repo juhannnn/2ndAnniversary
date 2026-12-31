@@ -243,22 +243,25 @@ h1 { font-size:clamp(3.35rem,7vw,5.4rem); }
 .memory-modal {
   width:min(92vw,680px);
   max-height:calc(100dvh - 32px);
-  overflow-y:auto;
+  overflow:hidden;
   padding:38px clamp(16px,4vw,32px) 26px;
 }
 .memory-modal .modal-art,
 .memory-modal > .eyebrow { display:none; }
 .modal-photo {
   display:block;
-  width:100%;
-  max-height:min(62dvh,500px);
-  object-fit:contain;
+  width:min(100%,56dvh,500px);
+  max-height:min(56dvh,500px);
+  aspect-ratio:1;
+  object-fit:cover;
   margin:0 auto 16px;
-  border-radius:12px;
-  background:#f4eafa;
+  padding:8px;
+  border-radius:18px;
+  background:linear-gradient(145deg,#6f5a91 0%,#bd78a5 52%,#71a9a1 100%);
 }
 .memory-modal h2 { font-size:clamp(1.5rem,5vw,2.1rem); margin:8px 0; }
 .memory-modal .modal-caption { color:var(--muted); line-height:1.55; margin:8px 0 0; }
+html.modal-open, body.modal-open { overflow:hidden !important; }
 
 /* Keep the longer story readable on phones; the page itself scrolls so no
    part of the anniversary letter is clipped behind the fixed page controls. */
