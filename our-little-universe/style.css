@@ -285,6 +285,19 @@ html.modal-open, body.modal-open { overflow:hidden !important; }
   .letter-section .signature { font-size:1.1rem; margin-top:18px; }
 }
 
+body.night .page-controls {
+  color:#f2e8f7;
+  background:#2b2235f2;
+  border-color:#6c587b;
+  box-shadow:0 6px 24px #100b1680;
+}
+body.night .page-controls button {
+  color:#fff;
+  background:#775a91;
+}
+body.night .page-controls button:hover:not(:disabled) { background:#a36e9b; }
+body.night .page-controls button:disabled { opacity:.62; color:#e1d2eb; }
+
 /* Keep the longer story readable on phones; the page itself scrolls so no
    part of the anniversary letter is clipped behind the fixed page controls. */
 @media (max-width:600px) {
